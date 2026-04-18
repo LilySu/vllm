@@ -43,11 +43,8 @@ def main():
         from vllm import platforms
 
         if platforms.current_platform.is_unspecified():
-            from vllm.platforms.cpu import CpuPlatform
-
-            platforms.current_platform = CpuPlatform()
-            logger.info(
-                "Unspecified platform detected, switching to CPU Platform instead."
+            raise RuntimeError(
+                "No CUDA platform detected. This build only supports NVIDIA GPUs."
             )
 
     parser = FlexibleArgumentParser(

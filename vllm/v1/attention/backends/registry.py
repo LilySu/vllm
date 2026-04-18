@@ -46,18 +46,6 @@ class AttentionBackendEnum(Enum, metaclass=_AttentionBackendEnumMeta):
         "vllm.v1.attention.backends.flash_attn_diffkv.FlashAttentionDiffKVBackend"
     )
     TRITON_ATTN = "vllm.v1.attention.backends.triton_attn.TritonAttentionBackend"
-    ROCM_ATTN = "vllm.v1.attention.backends.rocm_attn.RocmAttentionBackend"
-    ROCM_AITER_MLA = "vllm.v1.attention.backends.mla.rocm_aiter_mla.AiterMLABackend"
-    ROCM_AITER_TRITON_MLA = (
-        "vllm.v1.attention.backends.mla.aiter_triton_mla.AiterTritonMLABackend"
-    )
-    ROCM_AITER_FA = (
-        "vllm.v1.attention.backends.rocm_aiter_fa.AiterFlashAttentionBackend"
-    )
-    ROCM_AITER_MLA_SPARSE = (
-        "vllm.v1.attention.backends.mla.rocm_aiter_mla_sparse.ROCMAiterMLASparseBackend"
-    )
-    XPU_MLA_SPARSE = "vllm.v1.attention.backends.mla.xpu_mla_sparse.XPUMLASparseBackend"
     TORCH_SDPA = ""  # this tag is only used for ViT
     FLASHINFER = "vllm.v1.attention.backends.flashinfer.FlashInferBackend"
     FLASHINFER_MLA = (
@@ -77,11 +65,6 @@ class AttentionBackendEnum(Enum, metaclass=_AttentionBackendEnumMeta):
     NO_ATTENTION = "vllm.v1.attention.backends.no_attention.NoAttentionBackend"
     FLEX_ATTENTION = "vllm.v1.attention.backends.flex_attention.FlexAttentionBackend"
     TREE_ATTN = "vllm.v1.attention.backends.tree_attn.TreeAttentionBackend"
-    ROCM_AITER_UNIFIED_ATTN = (
-        "vllm.v1.attention.backends.rocm_aiter_unified_attn."
-        "RocmAiterUnifiedAttentionBackend"
-    )
-    CPU_ATTN = "vllm.v1.attention.backends.cpu_attn.CPUAttentionBackend"
     TURBOQUANT = "vllm.v1.attention.backends.turboquant_attn.TurboQuantAttentionBackend"
     # Placeholder for third-party/custom backends - must be registered before use
     # set to None to avoid alias with other backend, whose value is an empty string

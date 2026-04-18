@@ -107,7 +107,6 @@ class MMEncoderAttention(CustomOp):
             attn_backend
             in (
                 AttentionBackendEnum.FLASH_ATTN,
-                AttentionBackendEnum.ROCM_AITER_FA,
                 AttentionBackendEnum.TRITON_ATTN,
                 AttentionBackendEnum.FLASHINFER,
             )
@@ -215,7 +214,6 @@ class MMEncoderAttention(CustomOp):
 
         self.is_flash_attn_backend = self.attn_backend in {
             AttentionBackendEnum.FLASH_ATTN,
-            AttentionBackendEnum.ROCM_AITER_FA,
         }
 
         self._fa_version = (
@@ -310,7 +308,7 @@ class MMEncoderAttention(CustomOp):
             k=key,
             v=value,
             batch_size=bsz,
-            is_rocm_aiter=(self.attn_backend == AttentionBackendEnum.ROCM_AITER_FA),
+            is_rocm_aiter=False,
             fa_version=self._fa_version,
             scale=self.scale,
             cu_seqlens=cu_seqlens,

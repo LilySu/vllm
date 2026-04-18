@@ -12,15 +12,10 @@ from .dual_chunk_rope import DualChunkRotaryEmbedding
 from .dynamic_ntk_alpha_rope import DynamicNTKAlphaRotaryEmbedding
 from .dynamic_ntk_scaling_rope import DynamicNTKScalingRotaryEmbedding
 from .fope import FourierRotaryEmbedding
-from .gemma4_rope import Gemma4RotaryEmbedding
 from .linear_scaling_rope import LinearScalingRotaryEmbedding
-from .llama3_rope import Llama3RotaryEmbedding
-from .llama4_vision_rope import Llama4VisionRotaryEmbedding
 from .mrope import MRotaryEmbedding
 from .mrope_interleaved import MRotaryEmbeddingInterleaved
 from .ntk_scaling_rope import NTKScalingRotaryEmbedding
-from .phi3_long_rope_scaled_rope import Phi3LongRoPEScaledRotaryEmbedding
-from .telechat3_scaling_rope import TeleChat3RoPEScaledRotaryEmbedding
 from .xdrope import XDRotaryEmbedding
 from .yarn_scaling_rope import YaRNScalingRotaryEmbedding
 
@@ -146,27 +141,6 @@ def get_rope(
             base,
             is_neox_style,
             dtype,
-        )
-    elif scaling_type == "llama3":
-        scaling_factor = rope_parameters["factor"]
-        low_freq_factor = rope_parameters["low_freq_factor"]
-        high_freq_factor = rope_parameters["high_freq_factor"]
-        original_max_position = rope_parameters["original_max_position_embeddings"]
-        rotary_emb = Llama3RotaryEmbedding(
-            head_size,
-            rotary_dim,
-            max_position,
-            base,
-            is_neox_style,
-            dtype,
-            scaling_factor,
-            low_freq_factor,
-            high_freq_factor,
-            original_max_position,
-        )
-    elif scaling_type == "mllama4":
-        rotary_emb = Llama4VisionRotaryEmbedding(
-            head_size, rotary_dim, max_position, base, is_neox_style, dtype
         )
     elif scaling_type == "linear":
         scaling_factor = rope_parameters["factor"]
@@ -335,36 +309,6 @@ def get_rope(
             )
         else:
             raise ValueError("Pangu mrope lacks necessary parameters.")
-    elif scaling_type == "telechat3-yarn":
-        scaling_factor = rope_parameters["factor"]
-        if "original_max_position_embeddings" in rope_parameters:
-            original_max_position = rope_parameters["original_max_position_embeddings"]
-            scaling_factor = max_position / original_max_position
-        else:
-            original_max_position = max_position
-        extra_kwargs = {
-            k: v
-            for k, v in rope_parameters.items()
-            if k
-            in (
-                "extrapolation_factor",
-                "attn_factor",
-                "beta_fast",
-                "beta_slow",
-                "mscale",
-                "mscale_all_dim",
-            )
-        }
-        rotary_emb = TeleChat3RoPEScaledRotaryEmbedding(
-            head_size,
-            rotary_dim,
-            original_max_position,
-            base,
-            is_neox_style,
-            scaling_factor,
-            dtype,
-            **extra_kwargs,
-        )
     else:
         raise ValueError(f"Unknown RoPE scaling type {scaling_type}")
     _ROPE_DICT[key] = rotary_emb
